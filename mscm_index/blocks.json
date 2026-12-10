@@ -1,0 +1,422 @@
+[
+  {
+    "id": "domain",
+    "file": "mscm_namespaces.ts",
+    "start_line": 4,
+    "end_line": 11,
+    "role": "donnee",
+    "layer": "domaine",
+    "do": "regrouper_domaine",
+    "human": "Couche domaine : logique métier de manga."
+  },
+  {
+    "id": "domain.amorcer",
+    "file": "server/amorcer.ts",
+    "start_line": 1,
+    "end_line": 160,
+    "role": "orchestration",
+    "layer": "domain",
+    "do": "amorcer_catalogue",
+    "human": "Remplit le catalogue local, les fiches complètes et le cache des couvertures pour les grandes séries, sans attendre qu'un utilisateur les cherche. Une base vide donne une app lente et des cases grises : on paie l'aller-retour une fois, ici, plutôt qu'à chaque visite."
+  },
+  {
+    "id": "domain.catalogue",
+    "file": "server/catalogue.ts",
+    "start_line": 1,
+    "end_line": 147,
+    "role": "donnee",
+    "layer": "domain",
+    "do": "constituer_catalogue_local",
+    "human": "Le catalogue que l'app se constitue au fil des recherches. Chaque recherche d'utilisateur dépose ce qu'elle a trouvé dans la table `catalog` : la base apprend toute seule, et une recherche déjà faite répond depuis la machine — instantanément, et même quand la source distante est en panne (la BnF répond 500 plus souvent qu'on ne voudrait). On ne remplace pas la source distante : on la double."
+  },
+  {
+    "id": "domain.metadata",
+    "file": "server/metadata.ts",
+    "start_line": 1,
+    "end_line": 357,
+    "role": "donnee",
+    "layer": "domain",
+    "do": "recuperer_metadonnees_isbn",
+    "human": "Proxy serveur : interroge Google Books puis Open Library par ISBN et renvoie une fiche normalisée (titre, série, tome, couverture, résumé). Appels côté serveur uniquement — aucune clé ni CORS côté navigateur."
+  },
+  {
+    "id": "domain.validation",
+    "file": "server/validation.ts",
+    "start_line": 1,
+    "end_line": 54,
+    "role": "rule",
+    "layer": "domain",
+    "do": "valider_entrees_utilisateur",
+    "human": "Contrôles purs et testables sur les entrées : email, mot de passe, statut, nom d'emprunteur, numéro de tome. Rejette avant la base."
+  },
+  {
+    "id": "infra",
+    "file": "mscm_namespaces.ts",
+    "start_line": 12,
+    "end_line": 19,
+    "role": "orchestration",
+    "layer": "infra",
+    "do": "regrouper_infra",
+    "human": "Couche infrastructure : accès données, services externes."
+  },
+  {
+    "id": "infra.covers",
+    "file": "server/covers.ts",
+    "start_line": 1,
+    "end_line": 308,
+    "role": "donnee",
+    "layer": "infra",
+    "do": "cacher_couvertures_localement",
+    "human": "Les couvertures ne sont jamais servies depuis un hôte tiers : l'app publie /covers/<isbn13>.jpg, et c'est le serveur qui va chercher l'image chez la source la première fois qu'un navigateur la demande. On garde la provenance en base (cover_sources) pour pouvoir aller la chercher plus tard, et le fichier sur disque une fois pour toutes. Découple l'app des hôtes tiers (fiabilité, vitesse, vie privée) et garde les images même si l'URL d'origine casse."
+  },
+  {
+    "id": "infra.covers.recomprimer",
+    "file": "server/recomprimer.ts",
+    "start_line": 1,
+    "end_line": 65,
+    "role": "orchestration",
+    "layer": "infra",
+    "do": "recomprimer_cache_couvertures",
+    "human": "Applique aux couvertures DÉJÀ en cache la normalisation que subissent désormais les nouvelles. Sans ce passage, les images téléchargées avant resteraient en pleine résolution : sur ce cache-ci, 97 fichiers sur 358 pesaient 86 % des 52 Mo."
+  },
+  {
+    "id": "infra.db",
+    "file": "server/db.ts",
+    "start_line": 1,
+    "end_line": 42,
+    "role": "donnee",
+    "layer": "infra",
+    "do": "fournir_acces_postgres",
+    "human": "Pool PostgreSQL partagé et helper de requête typé. Aucun secret en dur : la chaîne de connexion vient de l'environnement. Initialisation paresseuse pour que les modules purs restent importables sans base."
+  },
+  {
+    "id": "infra.db.client",
+    "file": "server/db/client.ts",
+    "start_line": 1,
+    "end_line": 30,
+    "role": "donnee",
+    "layer": "infra",
+    "do": "fournir_client_drizzle",
+    "human": "Client Drizzle construit sur le MÊME pool pg que server/db.ts — même chaîne de connexion (MANGA_DATABASE_URL), mêmes bornes de temps, mêmes parsers de type (la DATE reste une chaîne « AAAA-MM-JJ »). Drizzle est la couche unifiante de typage par-dessus pg ; le SQL brut (query/pool) reste disponible pour les requêtes complexes (FTS, agrégats, unnest, DDL de migrate.ts). Initialisation paresseuse comme getPool() : importer ce module n'ouvre aucune connexion tant qu'aucune requête n'est émise."
+  },
+  {
+    "id": "infra.db.drizzle_config",
+    "file": "drizzle.config.ts",
+    "start_line": 1,
+    "end_line": 28,
+    "role": "config",
+    "layer": "infra",
+    "do": "define_config",
+    "human": "Config Drizzle Kit — inspection/génération du schéma PostgreSQL de Manga Shelf. Le schéma réel est posé par migrations/*.sql (appliquées par server/migrate.ts) ; drizzle-kit sert à `db:studio` et à produire des migrations versionnées si besoin. NE PAS lancer `push`/`generate` contre la base de production (miyu-db) : c'est gated."
+  },
+  {
+    "id": "infra.db.migrate",
+    "file": "server/migrate.ts",
+    "start_line": 1,
+    "end_line": 61,
+    "role": "donnee",
+    "layer": "infra",
+    "do": "appliquer_migrations",
+    "human": "Applique les fichiers SQL de migrations/ dans l'ordre, une seule fois chacun, en tenant un registre des migrations déjà passées."
+  },
+  {
+    "id": "infra.db.schema",
+    "file": "server/db/schema.ts",
+    "start_line": 1,
+    "end_line": 104,
+    "role": "donnee",
+    "layer": "infra",
+    "do": "refleter_schema_postgres",
+    "human": "Reflet Drizzle du schéma PostgreSQL réel de Manga Shelf. La source de vérité du schéma en base reste les fichiers migrations/*.sql appliqués par server/migrate.ts : ce module DÉCRIT ce qui existe (tables, colonnes, types, defaults), il ne modifie pas la base. On ne lance jamais `drizzle-kit push/generate` contre la base de production."
+  },
+  {
+    "id": "infra.http",
+    "file": "server/http.ts",
+    "start_line": 1,
+    "end_line": 37,
+    "role": "orchestration",
+    "layer": "infra",
+    "do": "capturer_erreurs_async",
+    "human": "Enveloppe les handlers async d'un routeur pour que tout rejet (panne DB, etc.) parte vers le middleware d'erreur au lieu de devenir un unhandledRejection — qui, sous Node, ferait tomber le process."
+  },
+  {
+    "id": "infra.server",
+    "file": "server/index.ts",
+    "start_line": 1,
+    "end_line": 121,
+    "role": "orchestration",
+    "layer": "infra",
+    "do": "demarrer_serveur_manga",
+    "human": "Point d'entrée : un seul process sert le client construit ET l'API sur le port 3014, derrière le tunnel manga.miyukini.org. Session, sécurité, routes, puis repli SPA."
+  },
+  {
+    "id": "outil",
+    "file": "mscm_namespaces.ts",
+    "start_line": 20,
+    "end_line": 27,
+    "role": "donnee",
+    "layer": "outil",
+    "do": "regrouper_outils",
+    "human": "Couche outils : utilitaires transverses."
+  },
+  {
+    "id": "outil.mscm",
+    "file": "tools/mscm-index.mjs",
+    "start_line": 1,
+    "end_line": 99,
+    "role": "outil",
+    "layer": "outil",
+    "do": "construire_index_mscm",
+    "human": "Reconstruit l'index du balisage MSCM depuis les commentaires @id du code, et vérifie l'intégrité : unicité, champs requis, pas d'orphelin."
+  },
+  {
+    "id": "security",
+    "file": "mscm_namespaces.ts",
+    "start_line": 28,
+    "end_line": 35,
+    "role": "securite",
+    "layer": "infra",
+    "do": "regrouper_securite",
+    "human": "Couche sécurité : authentification et gardes."
+  },
+  {
+    "id": "security.auth",
+    "file": "server/auth.ts",
+    "start_line": 1,
+    "end_line": 64,
+    "role": "securite",
+    "layer": "domain",
+    "do": "gerer_mots_de_passe_et_sessions",
+    "human": "Hachage scrypt asynchrone (jamais synchrone : bloquerait la boucle), comparaison en temps constant, et garde d'authentification. Repris du durcissement de apps/admin."
+  },
+  {
+    "id": "security.middleware",
+    "file": "server/security.ts",
+    "start_line": 1,
+    "end_line": 80,
+    "role": "securite",
+    "layer": "infra",
+    "do": "durcir_requetes_http",
+    "human": "Limiteur de débit global, en-têtes de sécurité et garde CSRF — repris du durcissement de apps/admin. Une app multi-comptes exposée sur Internet ne peut pas s'en passer."
+  },
+  {
+    "id": "shared",
+    "file": "mscm_namespaces.ts",
+    "start_line": 36,
+    "end_line": 43,
+    "role": "donnee",
+    "layer": "domaine",
+    "do": "regrouper_partage",
+    "human": "Couche partagée : types communs."
+  },
+  {
+    "id": "shared.ean13",
+    "file": "shared/ean13.ts",
+    "start_line": 1,
+    "end_line": 55,
+    "role": "rule",
+    "layer": "core",
+    "do": "encoder_code_barres_ean13",
+    "human": "Transforme un ISBN-13 en motif de barres EAN-13 (95 modules) que le client dessine plein écran pour le libraire."
+  },
+  {
+    "id": "shared.isbn",
+    "file": "shared/isbn.ts",
+    "start_line": 1,
+    "end_line": 68,
+    "role": "rule",
+    "layer": "core",
+    "do": "valider_et_normaliser_isbn",
+    "human": "Nettoie un ISBN saisi ou scanné, convertit les ISBN-10 en 13, et vérifie la clé de contrôle — la porte d'entrée de toute la collection."
+  },
+  {
+    "id": "ui",
+    "file": "mscm_namespaces.ts",
+    "start_line": 44,
+    "end_line": 51,
+    "role": "ui",
+    "layer": "ui",
+    "do": "encadrer_ui",
+    "human": "Couche interface : client et API d'affichage."
+  },
+  {
+    "id": "ui.api",
+    "file": "mscm_namespaces.ts",
+    "start_line": 52,
+    "end_line": 59,
+    "role": "orchestration",
+    "layer": "infra",
+    "do": "exposer_api_ui",
+    "human": "UI — points d'API consommés par le client."
+  },
+  {
+    "id": "ui.api.auth",
+    "file": "server/routes/auth.ts",
+    "start_line": 1,
+    "end_line": 82,
+    "role": "orchestration",
+    "layer": "ui",
+    "do": "exposer_routes_authentification",
+    "human": "Inscription, connexion, déconnexion, et « qui suis-je ». La session porte l'id user ; tout le reste de l'API s'y réfère."
+  },
+  {
+    "id": "ui.api.items",
+    "file": "server/routes/items.ts",
+    "start_line": 1,
+    "end_line": 312,
+    "role": "orchestration",
+    "layer": "ui",
+    "do": "exposer_routes_collection",
+    "human": "La collection : ajouter par ISBN (avec métadonnées), lister, changer le statut, éditer, supprimer. CHAQUE requête est filtrée par le user de session — c'est la défense contre l'accès aux tomes d'autrui (IDOR)."
+  },
+  {
+    "id": "ui.api.loans",
+    "file": "server/routes/loans.ts",
+    "start_line": 1,
+    "end_line": 31,
+    "role": "orchestration",
+    "layer": "ui",
+    "do": "exposer_vue_prets",
+    "human": "La vue des prêts du user : ce qui est dehors, et l'historique. Toujours restreint aux tomes du user via jointure sur items.user_id."
+  },
+  {
+    "id": "ui.api.stats",
+    "file": "server/routes/stats.ts",
+    "start_line": 1,
+    "end_line": 50,
+    "role": "orchestration",
+    "layer": "ui",
+    "do": "exposer_statistiques",
+    "human": "Statistiques de la collection du user (à la MangaCollec) : nombre de tomes et de séries, répartition par éditeur, lecture, prêts. Pure agrégation SQL, toujours filtrée par le user de session."
+  },
+  {
+    "id": "ui.client",
+    "file": "mscm_namespaces.ts",
+    "start_line": 60,
+    "end_line": 67,
+    "role": "ui",
+    "layer": "ui",
+    "do": "encadrer_client_ui",
+    "human": "UI — application cliente."
+  },
+  {
+    "id": "ui.client.addScan",
+    "file": "src/screens/AddScan.tsx",
+    "start_line": 1,
+    "end_line": 172,
+    "role": "ui",
+    "layer": "ui",
+    "do": "ecran_ajout_par_isbn",
+    "human": "Ajouter un tome : scan caméra OU saisie ISBN. Aperçu des métadonnées avant d'enregistrer, avec choix possédé/souhaité et date de sortie."
+  },
+  {
+    "id": "ui.client.agenda",
+    "file": "src/screens/Agenda.tsx",
+    "start_line": 1,
+    "end_line": 65,
+    "role": "ui",
+    "layer": "ui",
+    "do": "ecran_agenda_sorties",
+    "human": "Agenda des sorties par collection : pour les séries que tu suis, les tomes parus que tu n'as pas encore, groupés par série et datés. Un bouton ajoute directement le tome."
+  },
+  {
+    "id": "ui.client.api",
+    "file": "src/api.ts",
+    "start_line": 1,
+    "end_line": 70,
+    "role": "orchestration",
+    "layer": "ui",
+    "do": "appeler_api_serveur",
+    "human": "Client HTTP unique : garde le jeton CSRF en mémoire et l'ajoute à chaque mutation. Aucune donnée sensible en localStorage."
+  },
+  {
+    "id": "ui.client.app",
+    "file": "src/App.tsx",
+    "start_line": 1,
+    "end_line": 69,
+    "role": "orchestration",
+    "layer": "ui",
+    "do": "orchestrer_application",
+    "human": "Coquille de l'app : vérifie la session au démarrage, montre la connexion si besoin, sinon la barre d'onglets (collection, ajout, prêts)."
+  },
+  {
+    "id": "ui.client.barcode",
+    "file": "src/components/Barcode.tsx",
+    "start_line": 1,
+    "end_line": 38,
+    "role": "ui",
+    "layer": "ui",
+    "do": "dessiner_code_barres",
+    "human": "Dessine l'EAN-13 d'un ISBN en SVG, plein écran, à montrer au libraire. Le motif vient du module partagé, le même que le serveur pourrait vérifier."
+  },
+  {
+    "id": "ui.client.collection",
+    "file": "src/screens/Collection.tsx",
+    "start_line": 1,
+    "end_line": 192,
+    "role": "ui",
+    "layer": "ui",
+    "do": "ecran_collection",
+    "human": "La collection du user : couvertures groupées par série, statut, badge prêt/lu, complétion de série (tomes manquants), filtres."
+  },
+  {
+    "id": "ui.client.itemDetail",
+    "file": "src/screens/ItemDetail.tsx",
+    "start_line": 1,
+    "end_line": 145,
+    "role": "ui",
+    "layer": "ui",
+    "do": "ecran_fiche_tome",
+    "human": "Fiche d'un tome : couverture, résumé, code-barres à montrer au libraire, bascule possédé/souhaité, prêt/retour, suppression."
+  },
+  {
+    "id": "ui.client.loans",
+    "file": "src/screens/Loans.tsx",
+    "start_line": 1,
+    "end_line": 63,
+    "role": "ui",
+    "layer": "ui",
+    "do": "ecran_prets",
+    "human": "Vue des prêts : ce qui est dehors en premier (avec depuis quand), puis l'historique rendu. Un bouton « rendu » clôt un prêt actif."
+  },
+  {
+    "id": "ui.client.login",
+    "file": "src/screens/Login.tsx",
+    "start_line": 1,
+    "end_line": 52,
+    "role": "ui",
+    "layer": "ui",
+    "do": "ecran_connexion",
+    "human": "Connexion ou création de compte. Un seul écran, bascule entre les deux."
+  },
+  {
+    "id": "ui.client.main",
+    "file": "src/main.tsx",
+    "start_line": 1,
+    "end_line": 15,
+    "role": "ui",
+    "layer": "ui",
+    "do": "monter_application",
+    "human": "Point de montage React de l'app cliente."
+  },
+  {
+    "id": "ui.client.scanner",
+    "file": "src/components/Scanner.tsx",
+    "start_line": 1,
+    "end_line": 67,
+    "role": "ui",
+    "layer": "ui",
+    "do": "scanner_isbn_camera",
+    "human": "Scan d'un code-barres via la caméra (BarcodeDetector natif). Si le navigateur ne le supporte pas, on n'affiche rien : la saisie clavier (toujours présente à côté) prend le relais. Repli ZXing : à venir."
+  },
+  {
+    "id": "ui.client.stats",
+    "file": "src/screens/Stats.tsx",
+    "start_line": 1,
+    "end_line": 85,
+    "role": "ui",
+    "layer": "ui",
+    "do": "ecran_statistiques",
+    "human": "Tableau de bord de la collection : compteurs, lecture (pile à lire), prêts, et répartition par éditeur / séries les plus fournies."
+  }
+]

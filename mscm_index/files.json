@@ -1,0 +1,114 @@
+{
+  "drizzle.config.ts": [
+    "infra.db.drizzle_config"
+  ],
+  "mscm_namespaces.ts": [
+    "domain",
+    "infra",
+    "outil",
+    "security",
+    "shared",
+    "ui",
+    "ui.api",
+    "ui.client"
+  ],
+  "server/amorcer.ts": [
+    "domain.amorcer"
+  ],
+  "server/auth.ts": [
+    "security.auth"
+  ],
+  "server/catalogue.ts": [
+    "domain.catalogue"
+  ],
+  "server/covers.ts": [
+    "infra.covers"
+  ],
+  "server/db.ts": [
+    "infra.db"
+  ],
+  "server/db/client.ts": [
+    "infra.db.client"
+  ],
+  "server/db/schema.ts": [
+    "infra.db.schema"
+  ],
+  "server/http.ts": [
+    "infra.http"
+  ],
+  "server/index.ts": [
+    "infra.server"
+  ],
+  "server/metadata.ts": [
+    "domain.metadata"
+  ],
+  "server/migrate.ts": [
+    "infra.db.migrate"
+  ],
+  "server/recomprimer.ts": [
+    "infra.covers.recomprimer"
+  ],
+  "server/routes/auth.ts": [
+    "ui.api.auth"
+  ],
+  "server/routes/items.ts": [
+    "ui.api.items"
+  ],
+  "server/routes/loans.ts": [
+    "ui.api.loans"
+  ],
+  "server/routes/stats.ts": [
+    "ui.api.stats"
+  ],
+  "server/security.ts": [
+    "security.middleware"
+  ],
+  "server/validation.ts": [
+    "domain.validation"
+  ],
+  "shared/ean13.ts": [
+    "shared.ean13"
+  ],
+  "shared/isbn.ts": [
+    "shared.isbn"
+  ],
+  "src/App.tsx": [
+    "ui.client.app"
+  ],
+  "src/api.ts": [
+    "ui.client.api"
+  ],
+  "src/components/Barcode.tsx": [
+    "ui.client.barcode"
+  ],
+  "src/components/Scanner.tsx": [
+    "ui.client.scanner"
+  ],
+  "src/main.tsx": [
+    "ui.client.main"
+  ],
+  "src/screens/AddScan.tsx": [
+    "ui.client.addScan"
+  ],
+  "src/screens/Agenda.tsx": [
+    "ui.client.agenda"
+  ],
+  "src/screens/Collection.tsx": [
+    "ui.client.collection"
+  ],
+  "src/screens/ItemDetail.tsx": [
+    "ui.client.itemDetail"
+  ],
+  "src/screens/Loans.tsx": [
+    "ui.client.loans"
+  ],
+  "src/screens/Login.tsx": [
+    "ui.client.login"
+  ],
+  "src/screens/Stats.tsx": [
+    "ui.client.stats"
+  ],
+  "tools/mscm-index.mjs": [
+    "outil.mscm"
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "nodes": [
+    "domain",
+    "domain.amorcer",
+    "domain.catalogue",
+    "domain.metadata",
+    "domain.validation",
+    "infra",
+    "infra.covers",
+    "infra.covers.recomprimer",
+    "infra.db",
+    "infra.db.client",
+    "infra.db.drizzle_config",
+    "infra.db.migrate",
+    "infra.db.schema",
+    "infra.http",
+    "infra.server",
+    "outil",
+    "outil.mscm",
+    "security",
+    "security.auth",
+    "security.middleware",
+    "shared",
+    "shared.ean13",
+    "shared.isbn",
+    "ui",
+    "ui.api",
+    "ui.api.auth",
+    "ui.api.items",
+    "ui.api.loans",
+    "ui.api.stats",
+    "ui.client",
+    "ui.client.addScan",
+    "ui.client.agenda",
+    "ui.client.api",
+    "ui.client.app",
+    "ui.client.barcode",
+    "ui.client.collection",
+    "ui.client.itemDetail",
+    "ui.client.loans",
+    "ui.client.login",
+    "ui.client.main",
+    "ui.client.scanner",
+    "ui.client.stats"
+  ],
+  "edges": [
+    {
+      "from": "domain",
+      "to": "domain.amorcer",
+      "type": "parent"
+    },
+    {
+      "from": "domain",
+      "to": "domain.catalogue",
+      "type": "parent"
+    },
+    {
+      "from": "domain",
+      "to": "domain.metadata",
+      "type": "parent"
+    },
+    {
+      "from": "domain",
+      "to": "domain.validation",
+      "type": "parent"
+    },
+    {
+      "from": "infra",
+      "to": "infra.covers",
+      "type": "parent"
+    },
+    {
+      "from": "infra",
+      "to": "infra.db",
+      "type": "parent"
+    },
+    {
+      "from": "infra",
+      "to": "infra.http",
+      "type": "parent"
+    },
+    {
+      "from": "infra",
+      "to": "infra.server",
+      "type": "parent"
+    },
+    {
+      "from": "infra.covers",
+      "to": "infra.covers.recomprimer",
+      "type": "parent"
+    },
+    {
+      "from": "infra.db",
+      "to": "infra.db.client",
+      "type": "parent"
+    },
+    {
+      "from": "infra.db",
+      "to": "infra.db.drizzle_config",
+      "type": "parent"
+    },
+    {
+      "from": "infra.db",
+      "to": "infra.db.migrate",
+      "type": "parent"
+    },
+    {
+      "from": "infra.db",
+      "to": "infra.db.schema",
+      "type": "parent"
+    },
+    {
+      "from": "outil",
+      "to": "outil.mscm",
+      "type": "parent"
+    },
+    {
+      "from": "security",
+      "to": "security.auth",
+      "type": "parent"
+    },
+    {
+      "from": "security",
+      "to": "security.middleware",
+      "type": "parent"
+    },
+    {
+      "from": "shared",
+      "to": "shared.ean13",
+      "type": "parent"
+    },
+    {
+      "from": "shared",
+      "to": "shared.isbn",
+      "type": "parent"
+    },
+    {
+      "from": "ui",
+      "to": "ui.api",
+      "type": "parent"
+    },
+    {
+      "from": "ui",
+      "to": "ui.client",
+      "type": "parent"
+    },
+    {
+      "from": "ui.api",
+      "to": "ui.api.auth",
+      "type": "parent"
+    },
+    {
+      "from": "ui.api",
+      "to": "ui.api.items",
+      "type": "parent"
+    },
+    {
+      "from": "ui.api",
+      "to": "ui.api.loans",
+      "type": "parent"
+    },
+    {
+      "from": "ui.api",
+      "to": "ui.api.stats",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.addScan",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.agenda",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.api",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.app",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.barcode",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.collection",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.itemDetail",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.loans",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.login",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.main",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.scanner",
+      "type": "parent"
+    },
+    {
+      "from": "ui.client",
+      "to": "ui.client.stats",
+      "type": "parent"
+    }
+  ]
+}

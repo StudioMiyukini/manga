@@ -1,0 +1,86 @@
+{
+  "amorcer": [
+    "domain.amorcer"
+  ],
+  "api": [
+    "ui.api",
+    "ui.api.auth",
+    "ui.api.items",
+    "ui.api.loans",
+    "ui.api.stats"
+  ],
+  "auth": [
+    "security.auth"
+  ],
+  "catalogue": [
+    "domain.catalogue"
+  ],
+  "client": [
+    "ui.client",
+    "ui.client.addScan",
+    "ui.client.agenda",
+    "ui.client.api",
+    "ui.client.app",
+    "ui.client.barcode",
+    "ui.client.collection",
+    "ui.client.itemDetail",
+    "ui.client.loans",
+    "ui.client.login",
+    "ui.client.main",
+    "ui.client.scanner",
+    "ui.client.stats"
+  ],
+  "covers": [
+    "infra.covers",
+    "infra.covers.recomprimer"
+  ],
+  "db": [
+    "infra.db",
+    "infra.db.client",
+    "infra.db.drizzle_config",
+    "infra.db.migrate",
+    "infra.db.schema"
+  ],
+  "domain": [
+    "domain"
+  ],
+  "ean13": [
+    "shared.ean13"
+  ],
+  "http": [
+    "infra.http"
+  ],
+  "infra": [
+    "infra"
+  ],
+  "isbn": [
+    "shared.isbn"
+  ],
+  "metadata": [
+    "domain.metadata"
+  ],
+  "middleware": [
+    "security.middleware"
+  ],
+  "mscm": [
+    "outil.mscm"
+  ],
+  "outil": [
+    "outil"
+  ],
+  "security": [
+    "security"
+  ],
+  "server": [
+    "infra.server"
+  ],
+  "shared": [
+    "shared"
+  ],
+  "ui": [
+    "ui"
+  ],
+  "validation": [
+    "domain.validation"
+  ]
+}

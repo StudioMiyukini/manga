@@ -1,0 +1,56 @@
+{
+  "core": [
+    "shared.ean13",
+    "shared.isbn"
+  ],
+  "domain": [
+    "domain.amorcer",
+    "domain.catalogue",
+    "domain.metadata",
+    "domain.validation",
+    "security.auth"
+  ],
+  "domaine": [
+    "domain",
+    "shared"
+  ],
+  "infra": [
+    "infra",
+    "infra.covers",
+    "infra.covers.recomprimer",
+    "infra.db",
+    "infra.db.client",
+    "infra.db.drizzle_config",
+    "infra.db.migrate",
+    "infra.db.schema",
+    "infra.http",
+    "infra.server",
+    "security",
+    "security.middleware",
+    "ui.api"
+  ],
+  "outil": [
+    "outil",
+    "outil.mscm"
+  ],
+  "ui": [
+    "ui",
+    "ui.api.auth",
+    "ui.api.items",
+    "ui.api.loans",
+    "ui.api.stats",
+    "ui.client",
+    "ui.client.addScan",
+    "ui.client.agenda",
+    "ui.client.api",
+    "ui.client.app",
+    "ui.client.barcode",
+    "ui.client.collection",
+    "ui.client.itemDetail",
+    "ui.client.loans",
+    "ui.client.login",
+    "ui.client.main",
+    "ui.client.scanner",
+    "ui.client.stats"
+  ]
+}

@@ -1,0 +1,10 @@
+# Tunnel cloudflared dédié — à copier dans %USERPROFILE%\.cloudflared\manga-config.yml
+# après avoir créé le tunnel (voir README §Déploiement). Remplace <UUID> et le
+# chemin credentials par ceux renvoyés par `cloudflared tunnel create manga`.
+tunnel: <UUID>
+credentials-file: C:\Users\Van Jean\.cloudflared\<UUID>.json
+
+ingress:
+  - hostname: manga.miyukini.org
+    service: http://127.0.0.1:3014
+  - service: http_status:404
